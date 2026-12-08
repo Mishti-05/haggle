@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ee">
+    <title>Merchant Desk — Haggle</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/dashboard.css">
+  </head>
+  <body class="merchant-page">
+    <header class="topbar"><a class="wordmark" href="/">haggle<span>®</span></a><span class="top-note">Merchant desk</span><a class="merchant-link" href="/">BACK TO SHOP ↗</a><span class="sandbox-tag">PRIVATE DEMO VIEW</span></header>
+    <main class="merchant-layout">
+      <section class="merchant-intro"><p class="eyebrow">THE MERCHANT DESK</p><h1>Deals, with<br>the details.</h1><p>See captured sandbox orders and recent negotiation outcomes. Discounts below are measured against list price; they don’t prove an order would otherwise have been lost.</p></section>
+      <section id="login-panel" class="login-panel">
+        <div class="lock-mark">✳</div><p class="eyebrow">MERCHANT ACCESS</p><h2>Sign in to your shop</h2><p class="login-copy">Order records and negotiation transcripts are private to the merchant.</p>
+        <form id="login-form"><label for="access-key">Merchant access key</label><input id="access-key" type="password" autocomplete="current-password" required minlength="24" placeholder="Enter the key configured on the server"><button type="submit" id="login-button">OPEN MERCHANT DESK <span>↗</span></button></form>
+        <p id="login-error" class="login-error" role="alert"></p>
+      </section>
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dashboard-heading"><div><p class="eyebrow">YOUR SHOP AT A GLANCE</p><h2>Negotiation activity</h2></div><button class="logout-button" id="logout">SIGN OUT</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>NEGOTIATIONS</span><strong id="metric-sessions">0</strong><small>All recorded sessions</small></article>
+          <article class="metric-card"><span>CAPTURED ORDERS</span><strong id="metric-orders">0</strong><small>Confirmed by PayPal</small></article>
+          <article class="metric-card"><span>CAPTURED VOLUME</span><strong id="metric-volume">$0.00</strong><small>Sandbox payments</small></article>
+          <article class="metric-card"><span>DISCOUNT FROM LIST</span><strong id="metric-discount">$0.00</strong><small>Observed on captured orders</small></article>
+        </div>
+        <section class="dashboard-section strategy-panel"><div class="section-heading"><div><p class="eyebrow">PRIVATE TO YOUR SHOP</p><h3>Merchant negotiation guide</h3></div><span class="refresh-note">POLICY BOUNDED</span></div><p class="strategy-copy">Tell the merchant AI how to negotiate. Your note stays in the merchant desk; the server still enforces the published discount cap and floor.</p><form id="strategy-form" class="strategy-form"><label for="merchant-strategy">Shop priority</label><select id="merchant-strategy"><option value="balanced">Balanced · gradual reciprocal moves</option><option value="protect-price">Protect price · smaller early concessions</option><option value="move-stock">Move stock · negotiate toward a close sooner</option></select><label for="merchant-note">Private note for your merchant AI</label><textarea id="merchant-note" maxlength="300" rows="3" placeholder="For example: keep the price firm unless the buyer moves closer."></textarea><div class="strategy-actions"><button type="submit" id="save-strategy">SAVE NEGOTIATION GUIDE</button><span id="strategy-status" role="status"></span></div></form></section>
+        <div class="dashboard-columns">
+          <section class="dashboard-section"><div class="section-heading"><div><p class="eyebrow">PAYPAL CHECKOUT</p><h3>Recent orders</h3></div><span class="refresh-note" id="last-updated">UPDATING</span></div><div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>STATUS</th><th>AGREED</th><th>CAPTURED</th><th>DATE</th></tr></thead><tbody id="orders-body"></tbody></table></div><p id="no-orders" class="empty-state">No checkout orders yet. Accepted merchant offers appear here after checkout starts.</p></section>
+          <section class="dashboard-section"><div class="section-heading"><div><p class="eyebrow">BUYER JOURNEYS</p><h3>Recent negotiations</h3></div><span class="refresh-note">LAST 20</span></div><div class="negotiation-list" id="negotiation-list"></div><p id="no-negotiations" class="empty-state">No negotiations have started yet.</p></section>
+        </div>
+        <p class="dashboard-footnote">Captured order counts and negotiated discounts are observed results, not proof of incremental revenue. Refreshes automatically every 10 seconds.</p>
+      </section>
+      <footer>HAGGLE IS A PROTOTYPE <span>·</span> PRIVATE MERCHANT DATA <span>·</span> SANDBOX PAYMENTS ONLY</footer>
+    </main>
+    <script type="module" src="/merchant.js"></script>
+  </body>
+</html>

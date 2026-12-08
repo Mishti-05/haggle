@@ -1,0 +1,16 @@
+{
+  "name": "haggle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/app.mjs",
+    "dev": "node --watch server/app.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@channel3/sdk": "^4.6.0"
+  }
+}
