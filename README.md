@@ -59,13 +59,6 @@ Open <http://localhost:3000/merchant.html> and sign in with `MERCHANT_DASHBOARD_
 3. Validate the merchant policy with more product cost and perk scenarios.
 4. Add focused scenario coverage for budget privacy, capped concessions, perk thresholds, quote expiry, tampering, quote reuse, and duplicate checkout attempts.
 
-## Hackathon submission checklist
-
-- Public repository with a visible open-source license.
-- Functional demo or complete setup instructions.
-- Short project description and accurate list of tools used.
-- Public YouTube demo under three minutes showing the project running.
-- Follow the current official rules and disclose which work was completed during the hackathon.
 
 ## Limitations
 
